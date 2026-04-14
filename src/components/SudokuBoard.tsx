@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import {
   RotateCcw,
@@ -13,7 +13,7 @@ import {
   XCircle
 } from 'lucide-react';
 import { cn } from '@/src/lib/utils';
-import { generatePuzzle, Grid, isBoardComplete } from '@/src/lib/sudoku';
+import { Grid, isBoardComplete } from '@/src/lib/sudoku';
 
 type CellPos = { row: number; col: number } | null;
 type NoteGrid = Set<number>[][];
@@ -30,16 +30,21 @@ const SudokuBoard: React.FC = () => {
   const [history, setHistory] = useState<{ grid: Grid; mistakes: number }[]>([]);
 
   // Initialize game
-  const startNewGame = useCallback(() => {
-    const { puzzle: p, solution: s } = generatePuzzle();
-    setPuzzle(p);
-    setSolution(s);
-    setCurrentGrid(p.map(row => [...row]));
-    setNotes(Array.from({ length: 9 }, () => Array.from({ length: 9 }, () => new Set<number>())));
-    setSelected(null);
-    setIsComplete(false);
-    setMistakes(0);
-    setHistory([]);
+  const startNewGame = useCallback(async () => {
+    try {
+      const response = await fetch('/api/puzzle');
+      const { puzzle: p, solution: s } = await response.json();
+      setPuzzle(p);
+      setSolution(s);
+      setCurrentGrid(p.map((row: number[]) => [...row]));
+      setNotes(Array.from({ length: 9 }, () => Array.from({ length: 9 }, () => new Set<number>())));
+      setSelected(null);
+      setIsComplete(false);
+      setMistakes(0);
+      setHistory([]);
+    } catch (error) {
+      console.error('Failed to fetch puzzle:', error);
+    }
   }, []);
 
   useEffect(() => {

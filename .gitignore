@@ -7,9 +7,10 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-node_modules/
-dist/
-dist-ssr/
+node_modules
+dist
+dist-server
+dist-ssr
 *.local
 
 # Editor directories and files
@@ -23,12 +24,6 @@ dist-ssr/
 *.sln
 *.sw?
 
-# Env
+# Environment
 .env
-.env.*
-!.env.example
-
-# Agents/AI
-.agent/
-.gemini/
-openspec/
+.env.local
